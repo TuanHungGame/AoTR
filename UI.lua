@@ -49,7 +49,7 @@ ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
 --------------------
 local nutX = Instance.new("TextButton")
 nutX.Size = UDim2.new(0, 20, 0, 20)
-nutX.Position = UDim2.new(1, -30, 0, 0)   -- góc trên bên phải
+nutX.Position = UDim2.new(1, -20, 0, 0)   -- góc trên bên phải
 nutX.Text = "×"
 nutX.TextSize = 24
 nutX.Parent = ten
