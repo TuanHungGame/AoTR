@@ -9,6 +9,7 @@ if cu then cu:Destroy() end
 local gui = Instance.new("ScreenGui")
 gui.Name = "TuanHungUI"
 gui.ResetOnSpawn = false
+gui.DisplayOrder = 999
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 local ketNoi = {}
