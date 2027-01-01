@@ -22,7 +22,4 @@ local function taoNut(ten, y, file)
     end)
 end
 
-taoNut("Chào", 10, "chao.lua")
-taoNut("Tạm biệt", 60, "tambiet.lua")
-
 gui.Parent = player:WaitForChild("PlayerGui")
