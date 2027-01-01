@@ -18,3 +18,34 @@ ten.TextSize = 18                   -- cỡ chữ
 ten.Parent = bang                   -- cha là bảng
 ten.BackgroundColor3 = Color3.fromRGB(0, 0, 120)    -- màu nền
 ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
+
+local UIS = game:GetService("UserInputService")
+local ngon, diemDau, viTriDau
+ten.Active = true
+
+-- 1. Chạm vào thanh tên: ghi nhớ
+ten.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+        or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        ngon = input
+        diemDau = input.Position
+        viTriDau = bang.Position
+    end
+end)
+
+-- 2. Đang kéo: dời bảng
+UIS.InputChanged:Connect(function(input)
+    if ngon and (input == ngon or input.UserInputType == Enum.UserInputType.MouseMovement) then
+        local d = input.Position - diemDau
+        bang.Position = UDim2.new(
+            viTriDau.X.Scale, viTriDau.X.Offset + d.X,
+            viTriDau.Y.Scale, viTriDau.Y.Offset + d.Y)
+    end
+end)
+
+-- 3. Nhấc tay: dừng
+UIS.InputEnded:Connect(function(input)
+    if input == ngon or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        ngon = nil
+    end
+end)
