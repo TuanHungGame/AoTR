@@ -43,6 +43,19 @@ ten.TextSize = 12                   -- cỡ chữ
 ten.Parent = bang                   -- cha là bảng
 ten.BackgroundColor3 = Color3.fromRGB(0, 180, 180)    -- màu nền
 ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
+--------------------
+-- Nút X Đóng UI
+--------------------
+local nutX = Instance.new("TextButton")
+nutX.Size = UDim2.new(0, 30, 0, 30)
+nutX.Position = UDim2.new(1, -30, 0, 0)   -- góc trên bên phải
+nutX.Text = "×"
+nutX.TextSize = 24
+nutX.Parent = ten
+
+nutX.Activated:Connect(function()
+    gui:Destroy()
+end)
 
 --------------------
 -- Cảm Ứng
