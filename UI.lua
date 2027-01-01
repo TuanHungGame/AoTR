@@ -1,3 +1,5 @@
+local MENU, tai = ...
+
 local UIS = game:GetService("UserInputService")
 local player = game:GetService("Players").LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -51,7 +53,6 @@ local function keoDuoc(tayCam, khung, khiCham)
     end))
 end
 
--- Bảng chính
 local bang = tao("Frame", gui, {
     Size = UDim2.new(0.7, 0, 0.75, 0),
     AnchorPoint = Vector2.new(0.5, 0.5),
@@ -114,7 +115,6 @@ local function danhSach(cha, thuocTinh, khoangCach)
     return ds
 end
 
--- Cột kênh bên trái (1/6)
 local cotKenh = danhSach(bang, {
     Size = UDim2.new(1/6, 0, 1, -36),
     Position = UDim2.new(0, 0, 0, 36),
@@ -174,24 +174,13 @@ gui.Destroying:Connect(function()
     for _, k in ipairs(ketNoi) do k:Disconnect() end
 end)
 
--- ===== KÊNH VÀ CHỨC NĂNG =====
-local kenhChinh = taoKenh("Chính")
-local kenhChu = taoKenh("Chữ")
-
-local dangDem = false
-taoNut(kenhChinh, "Đếm giây", function(nut)
-    if dangDem then return end
-    dangDem = true
-    local giay = 0
-    while gui.Parent do
-        nut.Text = "Đã chạy " .. giay .. " giây"
-        task.wait(1)
-        giay = giay + 1
+for _, kenh in ipairs(MENU) do
+    local trang = taoKenh(kenh[1])
+    for _, cn in ipairs(kenh[2]) do
+        taoNut(trang, cn[1], function(nut)
+            tai(cn[2])(gui, nut)
+        end)
     end
-end)
-
-taoNut(kenhChu, "Chào", function(nut)
-    nut.Text = "Xin chào!"
-end)
+end
 
 gui.Parent = playerGui
