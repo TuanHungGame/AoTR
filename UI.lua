@@ -2,7 +2,7 @@ local player = game:GetService("Players").LocalPlayer
 
 local gui = Instance.new("ScreenGui")      -- tạo tấm kính
 gui.Parent = player:WaitForChild("PlayerGui")
-gui.DisplayOrder = 200
+gui.DisplayOrder = 800
 
 local bang = Instance.new("Frame")         -- tạo bảng
 bang.Size = UDim2.new(0, 400, 0, 150)      -- rộng tỉ lệ màn hình, rộng pixel, cao tỉ lệ màn hình, cao pixel
