@@ -4,6 +4,10 @@ local gui = Instance.new("ScreenGui")      -- tạo tấm kính
 gui.Parent = player:WaitForChild("PlayerGui")
 gui.DisplayOrder = 800
 
+local cu = gui.Parent:FindFirstChild("TuanHungUI")   -- tìm bảng cũ
+if cu then cu:Destroy() end                          -- xoá nó
+gui.Name = "TuanHungUI"                              -- đặt tên cho bảng mới
+
 local bang = Instance.new("Frame")         -- tạo bảng
 bang.Size = UDim2.new(0, 400, 0, 250)      -- rộng tỉ lệ màn hình, rộng pixel, cao tỉ lệ màn hình, cao pixel
 bang.Parent = gui                          -- đặt lên tấm kính
