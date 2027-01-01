@@ -1,9 +1,16 @@
+
+--------------------
+-- Tạo UI
+--------------------
 local player = game:GetService("Players").LocalPlayer
 
 local gui = Instance.new("ScreenGui")      -- tạo tấm kính
 gui.Parent = player:WaitForChild("PlayerGui")
 gui.DisplayOrder = 800
 
+--------------------
+-- Xoá UI Cũ
+--------------------
 local ketNoi = {}      -- danh sách các sự kiện cần ngắt
 
 gui.Destroying:Connect(function()
@@ -16,6 +23,9 @@ local cu = gui.Parent:FindFirstChild("TuanHungUI")   -- tìm bảng cũ
 if cu then cu:Destroy() end                          -- xoá nó
 gui.Name = "TuanHungUI"                              -- đặt tên cho bảng mới
 
+--------------------
+-- Bảng UI
+--------------------
 local bang = Instance.new("Frame")         -- tạo bảng
 bang.Size = UDim2.new(0, 400, 0, 250)      -- rộng tỉ lệ màn hình, rộng pixel, cao tỉ lệ màn hình, cao pixel
 bang.Parent = gui                          -- đặt lên tấm kính
@@ -23,6 +33,9 @@ bang.AnchorPoint = Vector2.new(0.5, 0.5)    -- lấy tâm bảng làm mốc
 bang.Position = UDim2.new(0.5, -20, 0.5, 0)   -- đặt mốc vào giữa màn hình
 bang.BackgroundTransparency = 0.5    -- độ trong suốt của bảng
 
+--------------------
+-- Tên UI
+--------------------
 local ten = Instance.new("TextLabel")
 ten.Size = UDim2.new(1, 0, 0, 20)   -- rộng bằng bảng, cao 30
 ten.Text = "AoTR"                   -- chữ hiển thị
@@ -31,11 +44,14 @@ ten.Parent = bang                   -- cha là bảng
 ten.BackgroundColor3 = Color3.fromRGB(0, 180, 180)    -- màu nền
 ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
 
+--------------------
+-- Cảm Ứng
+--------------------
 local UIS = game:GetService("UserInputService")
 local ngon, diemDau, viTriDau
 ten.Active = true
 
--- 1. Chạm vào thanh tên: ghi nhớ
+ -- 1. Chạm vào thanh tên: ghi nhớ
 ten.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.Touch
         or input.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -45,7 +61,7 @@ ten.InputBegan:Connect(function(input)
     end
 end)
 
--- 2. Đang kéo: dời bảng
+ -- 2. Đang kéo: dời bảng
 table.insert(ketNoi, UIS.InputChanged:Connect(function(input)
     if ngon and (input == ngon or input.UserInputType == Enum.UserInputType.MouseMovement) then
         local d = input.Position - diemDau
@@ -55,7 +71,7 @@ table.insert(ketNoi, UIS.InputChanged:Connect(function(input)
     end
 end))
 
--- 3. Nhấc tay: dừng
+ -- 3. Nhấc tay: dừng
 table.insert(ketNoi, UIS.InputEnded:Connect(function(input)
     if input == ngon or input.UserInputType == Enum.UserInputType.MouseButton1 then
         ngon = nil
