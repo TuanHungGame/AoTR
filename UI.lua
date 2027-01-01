@@ -43,6 +43,12 @@ ten.TextSize = 12                   -- cỡ chữ
 ten.Parent = bang                   -- cha là bảng
 ten.BackgroundColor3 = Color3.fromRGB(0, 180, 180)    -- màu nền
 ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
+ten.TextXAlignment = Enum.TextXAlignment.Center   -- giữa theo chiều ngang
+ten.TextYAlignment = Enum.TextYAlignment.Center   -- giữa theo chiều dọc
+
+local le = Instance.new(UIPadding)
+le.PaddingLeft = UDim.new(0, 20)
+le.Parent = ten
 --------------------
 -- Nút X Đóng UI
 --------------------
