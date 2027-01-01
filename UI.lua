@@ -9,4 +9,4 @@ bang.Size = UDim2.new(0, 400, 0, 150)      -- rộng tỉ lệ màn hình, rộn
 bang.Parent = gui                          -- đặt lên tấm kính
 bang.AnchorPoint = Vector2.new(0.5, 0.5)    -- lấy tâm bảng làm mốc
 bang.Position = UDim2.new(0.5, 0, 0.5, 0)   -- đặt mốc vào giữa màn hình
-bang.BackgroundTransparency = 0.6    -- độ trong suốt của bảng
+bang.BackgroundTransparency = 1    -- độ trong suốt của bảng
