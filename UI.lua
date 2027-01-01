@@ -4,6 +4,14 @@ local gui = Instance.new("ScreenGui")      -- tạo tấm kính
 gui.Parent = player:WaitForChild("PlayerGui")
 gui.DisplayOrder = 800
 
+local ketNoi = {}      -- danh sách các sự kiện cần ngắt
+
+gui.Destroying:Connect(function()
+    for _, k in ipairs(ketNoi) do
+        k:Disconnect()
+    end
+end)
+
 local cu = gui.Parent:FindFirstChild("TuanHungUI")   -- tìm bảng cũ
 if cu then cu:Destroy() end                          -- xoá nó
 gui.Name = "TuanHungUI"                              -- đặt tên cho bảng mới
@@ -38,18 +46,18 @@ ten.InputBegan:Connect(function(input)
 end)
 
 -- 2. Đang kéo: dời bảng
-UIS.InputChanged:Connect(function(input)
+table.insert(ketNoi, UIS.InputChanged:Connect(function(input)
     if ngon and (input == ngon or input.UserInputType == Enum.UserInputType.MouseMovement) then
         local d = input.Position - diemDau
         bang.Position = UDim2.new(
             viTriDau.X.Scale, viTriDau.X.Offset + d.X,
             viTriDau.Y.Scale, viTriDau.Y.Offset + d.Y)
     end
-end)
+end))
 
 -- 3. Nhấc tay: dừng
-UIS.InputEnded:Connect(function(input)
+table.insert(ketNoi, UIS.InputEnded:Connect(function(input)
     if input == ngon or input.UserInputType == Enum.UserInputType.MouseButton1 then
         ngon = nil
     end
-end)
+end))
