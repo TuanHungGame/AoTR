@@ -16,3 +16,5 @@ ten.Size = UDim2.new(1, 0, 0, 30)   -- rộng bằng bảng, cao 30
 ten.Text = "AoTR"                   -- chữ hiển thị
 ten.TextSize = 18                   -- cỡ chữ
 ten.Parent = bang                   -- cha là bảng
+ten.BackgroundColor3 = Color3.fromRGB(0, 0, 120)    -- màu nền
+ten.TextColor3 = Color3.fromRGB(255, 255, 255)        -- màu chữ
